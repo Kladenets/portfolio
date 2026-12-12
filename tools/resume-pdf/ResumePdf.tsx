@@ -48,19 +48,19 @@ const styles = StyleSheet.create({
     color: '#161313',
     fontFamily: 'Helvetica',
     fontSize: 9.5,
-    lineHeight: 1.35,
-    paddingBottom: 42,
-    paddingLeft: 42,
-    paddingRight: 42,
-    paddingTop: 42,
+    lineHeight: 1.25,
+    paddingBottom: 36,
+    paddingLeft: 36,
+    paddingRight: 36,
+    paddingTop: 36,
   },
   header: {
     borderBottomColor: '#978c78',
     borderBottomWidth: 2,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 18,
-    paddingBottom: 12,
+    marginBottom: 12,
+    paddingBottom: 8,
   },
   headerMain: {
     flex: 1,
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     width: 156,
   },
   section: {
-    marginBottom: 14,
+    marginBottom: 10,
   },
   sectionTitle: {
     color: '#3f3937',
@@ -102,12 +102,12 @@ const styles = StyleSheet.create({
   sectionTitleRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: 30,
-    marginBottom: 5,
+    height: 24,
+    marginBottom: 3,
   },
   sectionTitleBar: {
     backgroundColor: '#8a7d6c',
-    height: 30,
+    height: 24,
     marginRight: 6,
     width: 3,
   },
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     fontWeight: 700,
   },
   entry: {
-    marginBottom: 9,
+    marginBottom: 7,
   },
   entryHeader: {
     flexDirection: 'row',
@@ -156,11 +156,11 @@ const styles = StyleSheet.create({
     fontWeight: 700,
   },
   bullets: {
-    marginTop: 4,
+    marginTop: 3,
   },
   bulletRow: {
     flexDirection: 'row',
-    marginBottom: 1,
+    marginBottom: 0,
   },
   bullet: {
     color: '#3f3937',
@@ -203,7 +203,7 @@ function dateRange(startDate?: string, endDate?: string) {
 
 function BulletList({
   items,
-  marginTop = 6,
+  marginTop = 4,
 }: {
   items: string[];
   marginTop?: number;
