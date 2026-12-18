@@ -7,6 +7,7 @@ import styles from './resume.module.css';
 
 interface ResumeHeaderProps {
   name?: string;
+  label?: string;
   email?: string;
   url?: string;
   profiles: Array<{ network?: string; url?: string }>;
@@ -28,6 +29,7 @@ function ExternalLink({
 
 export default function ResumeHeader({
   name,
+  label,
   email,
   url,
   profiles,
@@ -80,7 +82,7 @@ export default function ResumeHeader({
   const toggleContent = (
     <>
       <span>
-        <span className={styles.kicker}>Software Engineer</span>
+        <span className={styles.kicker}>{label ?? 'Software Engineer'}</span>
         <motion.span
           className={styles.name}
           layout

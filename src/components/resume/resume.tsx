@@ -7,6 +7,7 @@ import ResumeHeader from './resumeHeader';
 
 interface Basics {
   name?: string;
+  label?: string;
   email?: string;
   phone?: string;
   url?: string;
@@ -114,6 +115,7 @@ export default function Resume({ resume }: { resume: ResumeData }) {
       <AnimatedHeaderBox>
         <ResumeHeader
           email={basics?.email}
+          label={basics?.label}
           name={basics?.name}
           profiles={profiles}
           url={basics?.url}

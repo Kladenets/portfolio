@@ -211,7 +211,7 @@ function BulletList({
   return (
     <View style={[styles.bullets, { marginTop }]}>
       {items.map((item) => (
-        <View key={item} style={styles.bulletRow}>
+        <View key={item} style={styles.bulletRow} wrap={false}>
           <Text style={styles.bullet}>•</Text>
           <Text style={styles.bulletText}>{item}</Text>
         </View>
