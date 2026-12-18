@@ -6,7 +6,7 @@ import getResume from '@/data/resume';
 
 export const metadata = {
   title: 'Resume | Kyle Kent',
-  description: 'Resume for Kyle Kent, Software Engineer.',
+  description: 'Resume for Kyle Kent, Senior Software Engineer.',
 };
 
 export default async function ResumePage() {
