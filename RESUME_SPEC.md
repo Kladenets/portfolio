@@ -49,6 +49,8 @@ The theme must:
 - Present contact links as visible, selectable, ordinary text links.
 - Use clear section headings and consistent spacing.
 - Align company/date and role/location metadata consistently.
+- Show an open-ended work entry with a start date as continuing to Present;
+  do not apply that convention to project or education dates.
 - Maintain readable bullet indentation, wrapping, and line height.
 - Present projects and education compactly without turning them into decorative cards.
 - Support both comfortable and compact density so the public resume and exhaustive master remain usable with the same design.

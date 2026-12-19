@@ -11,7 +11,7 @@ const experiences = [
     dates: 'June 2022 – Present',
     location: 'Conshohocken, PA',
     points: [
-      'Co-owned the transition of Product Information Page (PIP) availability and services into Fika-aligned EVS fragments; led Cloudflare Worker/R2/Phrase translation delivery, SSR availability, Coming Soon, and fragment CI/CD.',
+      'Co-owned the transition of PIP availability and services into Buy-owned, Fika-aligned EVS fragments. Led localized translation delivery with Cloudflare Workers, R2, and Phrase; also delivered SSR availability loading, a new Coming Soon fragment, and CI/CD pipelines.',
       'Managed edge caching, request context, cross-fragment state and pub/sub, and production/test deployments across Cloudflare Workers.',
       'Co-designed the Buy monorepo migration CLI and centralized CI/CD pattern, then drove its adoption in Navigation through repository migration, merge queues, and affected-workflow checks.',
       'Improved geolocation reliability and privacy: reduced Google Geocoding API spend by 11% so far using Cloudflare-derived coordinates; fixed region-code and manual-postal-code handling, rolled back a 27-market validator regression, and resolved cross-user SSR leakage. Designed a global Cloudflare evaluation without user PII and supervised implementation.',
@@ -39,7 +39,8 @@ const experiences = [
     dates: 'Feb 2020 – Jan 2021',
     location: 'Doylestown, PA',
     points: [
-      'Developed a HIPAA-compliant NLP healthcare chat app for post-surgery care using DialogFlow, React/Redux, and Django.',
+      "Developed a HIPAA-compliant NLP healthcare chat app designed to answer patients' post-surgery care questions, using Google Dialogflow, a React/Redux frontend, and a Django backend.",
+      'Worked directly with clients to gather requirements, architect solutions, implement designs, beta-test with users, and deliver tailored software applications.',
       'Developed virtual assistant UI components in React, increasing user engagement and streamlining conversational feature integration.',
     ],
   },
@@ -49,8 +50,8 @@ const experiences = [
     dates: 'Aug 2016 – Sep 2018',
     location: 'Wheaton, IL',
     points: [
-      'Modernized legacy financial applications by refactoring outdated architecture and improving code readability and maintainability.',
-      'Created SQL tools for database optimization, enhancing data integrity and boosting query performance.',
+      'Modernized legacy financial applications across the stack, refactoring architecture, building API endpoints, and redesigning frontend tools for exploring data and building queries.',
+      'Optimized database queries and built SQL tools to improve performance and shape data for customer needs.',
     ],
   },
 ];

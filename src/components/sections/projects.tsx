@@ -10,7 +10,7 @@ const projects = [
   {
     title: 'Job Tracker',
     description:
-      'Local-first job discovery and application tracker built with TypeScript, React 19, Vite, Express, PostgreSQL, and Python JobSpy. Includes a bounded Gemini tool-calling agent and TypeSafe AI/JEV fit scoring.',
+      'Built a full-stack job discovery and application tracker with an AI assistant that analyzes job fit and helps draft cover letters and application answers.',
     tech: [
       'TypeScript',
       'React 19',
@@ -27,7 +27,7 @@ const projects = [
   {
     title: 'Portfolio',
     description:
-      'Production-grade Next.js portfolio and resume application with a typed component system, responsive desktop/mobile UI, dark mode, automated browser testing, and CI/CD reading my resume data from a separately hosted public JSON.',
+      'Built a Next.js portfolio and resume application with responsive UI, dark mode, automated browser tests, and CI/CD; resume content is sourced from separately hosted public JSON.',
     tech: ['Next.js', 'Tailwind CSS', 'Motion', 'TypeScript', 'Cloudflare'],
     link: null,
     liveLink: null,

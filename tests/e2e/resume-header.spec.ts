@@ -44,6 +44,32 @@ test.describe('responsive resume header', () => {
     ).toBe(true);
   });
 
+  test('shows Present for the current job without changing project dates', async ({
+    page,
+  }) => {
+    const workEntries = page.locator(
+      'section[aria-labelledby="experience-heading"] article'
+    );
+    const projects = page.locator(
+      'section[aria-labelledby="projects-heading"] article'
+    );
+    const ikea = workEntries.filter({
+      has: page.getByRole('heading', {
+        name: 'IKEA North America Services, LLC',
+      }),
+    });
+    const firstTrust = workEntries.filter({
+      has: page.getByRole('heading', { name: 'First Trust Portfolios' }),
+    });
+    const portfolio = projects.filter({
+      has: page.getByRole('heading', { name: 'Portfolio', exact: true }),
+    });
+    await expect(ikea).toContainText('Jun 2022 - Present');
+    await expect(firstTrust).toContainText('Aug 2016 - Sep 2018');
+    await expect(portfolio).toContainText('May 2025');
+    await expect(portfolio).not.toContainText('Present');
+  });
+
   test('preserves initial layout and semantics through hydration', async ({
     browser,
     page,

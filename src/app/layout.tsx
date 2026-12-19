@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Kyle Kent - Frontend Engineer',
+  title: 'Kyle Kent - Senior Software Engineer',
   description:
     'Portfolio for Kyle Kent, showcasing web development projects and skills.',
 };
