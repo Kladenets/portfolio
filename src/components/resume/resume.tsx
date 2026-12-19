@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 
+import { dateRange } from '@/utils/resumeDates';
+
 import AnimatedHeaderBox from './animatedHeaderBox';
 import AnimatedResumePage from './animatedResumePage';
 import styles from './resume.module.css';
@@ -69,26 +71,6 @@ function ExternalLink({
   );
 }
 
-function formatDate(value?: string) {
-  if (!value || value === 'Present') return value;
-
-  const [year, month] = value.split('-');
-  if (!month) return value;
-
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(Number(year), Number(month) - 1));
-}
-
-function dateRange(startDate?: string, endDate?: string) {
-  const start = formatDate(startDate);
-  const end = formatDate(endDate);
-  if (!start) return end;
-  if (!end) return start;
-  return `${start} - ${end}`;
-}
-
 function SectionHeading({
   id,
   children,
@@ -153,7 +135,7 @@ export default function Resume({ resume }: { resume: ResumeData }) {
                     <p className={styles.role}>{entry.position}</p>
                   </div>
                   <div className={styles.meta}>
-                    <p>{dateRange(entry.startDate, entry.endDate)}</p>
+                    <p>{dateRange(entry.startDate, entry.endDate, true)}</p>
                     <p>{entry.location}</p>
                   </div>
                 </div>

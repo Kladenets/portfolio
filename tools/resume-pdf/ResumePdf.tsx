@@ -8,6 +8,8 @@ import {
   View,
 } from '@react-pdf/renderer';
 
+import { dateRange } from '../../src/utils/resumeDates';
+
 export interface PdfResumeData {
   basics?: {
     name?: string;
@@ -181,26 +183,6 @@ const styles = StyleSheet.create({
   },
 });
 
-function formatDate(value?: string) {
-  if (!value || value === 'Present') return value ?? '';
-
-  const [year, month] = value.split('-');
-  if (!month) return value;
-
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(Number(year), Number(month) - 1));
-}
-
-function dateRange(startDate?: string, endDate?: string) {
-  const start = formatDate(startDate);
-  const end = formatDate(endDate);
-  if (!start) return end;
-  if (!end) return start;
-  return `${start} - ${end}`;
-}
-
 function BulletList({
   items,
   marginTop = 4,
@@ -303,7 +285,7 @@ export default function ResumePdf({ resume }: { resume: PdfResumeData }) {
                       <Text
                         style={[styles.metadataStrong, styles.metadataText]}
                       >
-                        {dateRange(entry.startDate, entry.endDate)}
+                        {dateRange(entry.startDate, entry.endDate, true)}
                       </Text>
                       <Text style={styles.metadataText}>{entry.location}</Text>
                     </Metadata>

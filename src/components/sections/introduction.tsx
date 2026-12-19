@@ -27,7 +27,9 @@ export default function Introduction({ id }: SectionProps) {
         {/* Subtitle */}
         <AnimatedText delay={0.3} className="mt-8 ">
           <p className="text-lg md:text-xl lg:text-2xl text-text ">
-            I build crisp, clean, and engaging online experiences
+            Senior software engineer building reliable web experiences and
+            platforms across the stack—from React frontends to cloud
+            infrastructure.
           </p>
         </AnimatedText>
 
