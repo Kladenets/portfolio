@@ -44,6 +44,77 @@ test.describe('responsive resume header', () => {
     ).toBe(true);
   });
 
+  test('preserves initial layout and semantics through hydration', async ({
+    browser,
+    page,
+  }) => {
+    const baseURL = new URL(page.url()).origin;
+
+    for (const width of [320, 390, 480, 481, 900]) {
+      const contexts = await Promise.all([
+        browser.newContext({
+          baseURL,
+          javaScriptEnabled: false,
+          reducedMotion: 'reduce',
+          viewport: { width, height: 844 },
+        }),
+        browser.newContext({
+          baseURL,
+          reducedMotion: 'reduce',
+          viewport: { width, height: 844 },
+        }),
+      ]);
+
+      try {
+        const [beforeHydration, afterHydration] = await Promise.all(
+          contexts.map((context) => context.newPage())
+        );
+        await Promise.all(
+          [beforeHydration, afterHydration].map(async (resumePage) => {
+            await resumePage.goto('/resume');
+            await resumePage.evaluate(() => document.fonts.ready);
+          })
+        );
+
+        const mobile = width <= 480;
+        if (mobile) {
+          await expect(getToggle(beforeHydration)).toBeVisible();
+          await expect(beforeHydration.locator('#resume-contact')).toBeHidden();
+          await expect(
+            beforeHydration.locator('#resume-contact').getByRole('link')
+          ).toHaveCount(0);
+          await expect(getToggle(afterHydration)).toHaveAttribute(
+            'aria-expanded',
+            'false'
+          );
+          await expect(
+            afterHydration.locator('#resume-contact')
+          ).toHaveJSProperty('inert', true);
+        } else {
+          await expect(getToggle(beforeHydration)).toHaveCount(0);
+          await expect(getToggle(afterHydration)).toHaveCount(0);
+          await expect(
+            beforeHydration.locator('#resume-contact').getByRole('link')
+          ).toHaveCount(4);
+          await expect(
+            afterHydration.locator('#resume-contact').getByRole('link')
+          ).toHaveCount(4);
+        }
+
+        for (const selector of ['header', '#skills-heading']) {
+          const before = await beforeHydration.locator(selector).boundingBox();
+          const after = await afterHydration.locator(selector).boundingBox();
+          expect(before).not.toBeNull();
+          expect(after).not.toBeNull();
+          expect(Math.abs(before!.y - after!.y)).toBeLessThan(1);
+          expect(Math.abs(before!.height - after!.height)).toBeLessThan(1);
+        }
+      } finally {
+        await Promise.all(contexts.map((context) => context.close()));
+      }
+    }
+  });
+
   test('expands and collapses with the native keyboard interaction', async ({
     page,
   }) => {
@@ -105,7 +176,7 @@ test.describe('responsive resume header', () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await page.setViewportSize(desktopViewport);
-    await expect(page.locator('header button')).toHaveCount(0);
+    await expect(page.locator('header button')).toBeHidden();
     await expect(page.locator('#resume-contact').getByRole('link')).toHaveCount(
       4
     );
