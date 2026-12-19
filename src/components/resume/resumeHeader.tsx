@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
 import styles from './resume.module.css';
@@ -79,46 +79,13 @@ export default function ResumeHeader({
     </address>
   );
 
-  const toggleContent = (
-    <>
-      <span>
-        <span className={styles.kicker}>{label ?? 'Software Engineer'}</span>
-        <motion.span
-          className={styles.name}
-          layout
-          role="heading"
-          aria-level={1}
-        >
-          {name}
-        </motion.span>
-      </span>
-      <AnimatePresence>
-        {isMobile && (
-          <motion.span
-            animate={{ opacity: 1, rotate: isExpanded ? 180 : 0 }}
-            aria-hidden="true"
-            className={styles.expandIcon}
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0, rotate: 0 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.2,
-              ease: 'easeInOut',
-            }}
-          >
-            {isExpanded ? '−' : '+'}
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </>
-  );
-
   return (
     <motion.header
-      className={`${styles.header} ${isMobile ? styles.mobileHeader : styles.desktopHeader}`}
+      className={styles.header}
       data-breakpoint-transitioning={isBreakpointTransitioning || undefined}
       data-expanded={isMobile && isExpanded ? 'true' : undefined}
       layout="size"
-      layoutDependency={isMobile ? isExpanded : 'desktop'}
+      layoutDependency={isExpanded}
       onClick={(event) => {
         if (!isMobile) return;
         if ((event.target as HTMLElement).closest('a')) return;
@@ -131,21 +98,38 @@ export default function ResumeHeader({
         },
       }}
     >
-      {isMobile ? (
-        <motion.button
+      <div className={styles.headerToggle}>
+        <span id="resume-header-title">
+          <span className={styles.kicker}>{label ?? 'Software Engineer'}</span>
+          <motion.span
+            className={styles.name}
+            layout
+            role="heading"
+            aria-level={1}
+          >
+            {name}
+          </motion.span>
+        </span>
+        <button
           aria-controls="resume-contact"
           aria-expanded={isExpanded}
-          className={styles.headerToggle}
-          layout
+          aria-labelledby="resume-header-title"
+          className={styles.headerButton}
           type="button"
         >
-          {toggleContent}
-        </motion.button>
-      ) : (
-        <motion.div className={styles.headerToggle} layout>
-          {toggleContent}
-        </motion.div>
-      )}
+          <motion.span
+            animate={{ rotate: isExpanded ? 180 : 0 }}
+            aria-hidden="true"
+            className={styles.expandIcon}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.2,
+              ease: 'easeInOut',
+            }}
+          >
+            {isExpanded ? '−' : '+'}
+          </motion.span>
+        </button>
+      </div>
       <motion.div
         aria-hidden={isMobile && !isExpanded}
         className={styles.contactPanel}
