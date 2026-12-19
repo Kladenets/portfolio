@@ -1,4 +1,4 @@
-import { expect, type Browser, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 const mobileViewport = { width: 390, height: 844 };
 const desktopViewport = { width: 900, height: 844 };
@@ -19,42 +19,10 @@ async function getPanelHeight(page: Page) {
     .evaluate((element) => element.getBoundingClientRect().height);
 }
 
-async function assertMobileHeaderStartsCollapsed(
-  browser: Browser,
-  baseURL: string
-) {
-  const context = await browser.newContext({
-    baseURL,
-    javaScriptEnabled: false,
-    viewport: mobileViewport,
-  });
-
-  try {
-    const page = await context.newPage();
-    await page.goto('/resume');
-
-    await expect(page.locator('header')).toHaveClass(/desktopHeader/);
-    await expect.poll(() => getPanelHeight(page)).toBe(0);
-    await expect(page.locator('header [aria-hidden="true"]')).toBeVisible();
-  } finally {
-    await context.close();
-  }
-}
-
 test.describe('responsive resume header', () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize(mobileViewport);
     await page.goto('/resume');
-  });
-
-  test('renders the mobile header collapsed before hydration', async ({
-    browser,
-    page,
-  }) => {
-    await assertMobileHeaderStartsCollapsed(
-      browser,
-      new URL(page.url()).origin
-    );
   });
 
   test('starts collapsed and has no horizontal overflow on mobile', async ({

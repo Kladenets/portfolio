@@ -201,10 +201,6 @@ function dateRange(startDate?: string, endDate?: string) {
   return `${start} - ${end}`;
 }
 
-function formatJobTitle(position?: string) {
-  return position?.replace(/→/g, 'to') ?? '';
-}
-
 function BulletList({
   items,
   marginTop = 4,
@@ -301,9 +297,7 @@ export default function ResumePdf({ resume }: { resume: PdfResumeData }) {
                   <View style={styles.entryHeader}>
                     <View style={styles.entryMain}>
                       <Text style={styles.entryTitle}>{entry.name}</Text>
-                      <Text style={styles.role}>
-                        {formatJobTitle(entry.position)}
-                      </Text>
+                      <Text style={styles.role}>{entry.position}</Text>
                     </View>
                     <Metadata>
                       <Text

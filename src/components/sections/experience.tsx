@@ -7,7 +7,7 @@ interface SectionProps {
 const experiences = [
   {
     company: 'IKEA North America Services, LLC',
-    role: 'Software Engineer → Senior Software Engineer',
+    role: 'Software Engineer -> Senior Software Engineer',
     dates: 'June 2022 – Present',
     location: 'Conshohocken, PA',
     points: [
