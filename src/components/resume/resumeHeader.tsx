@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
 import styles from './resume.module.css';
@@ -92,23 +92,18 @@ export default function ResumeHeader({
           {name}
         </motion.span>
       </span>
-      <AnimatePresence>
-        {isMobile && (
-          <motion.span
-            animate={{ opacity: 1, rotate: isExpanded ? 180 : 0 }}
-            aria-hidden="true"
-            className={styles.expandIcon}
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0, rotate: 0 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.2,
-              ease: 'easeInOut',
-            }}
-          >
-            {isExpanded ? '−' : '+'}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      <motion.span
+        animate={{ opacity: 1, rotate: isExpanded ? 180 : 0 }}
+        aria-hidden="true"
+        className={styles.expandIcon}
+        initial={false}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.2,
+          ease: 'easeInOut',
+        }}
+      >
+        {isExpanded ? '−' : '+'}
+      </motion.span>
     </>
   );
 
